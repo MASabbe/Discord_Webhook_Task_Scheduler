@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "Discord Webhook Task Scheduler API",
+    "description": "Complete REST API collection for /api/v1 endpoints. Import directly into Postman or Thunder Client.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-API-Key", "type": "string" },
+      { "key": "value", "value": "{{apiKey}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
+    { "key": "apiKey", "value": "change-me-to-a-long-random-string" },
+    { "key": "taskId", "value": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check (Public)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Daily Standup Reminder\",\n  \"description\": \"Posts daily standup prompt to engineering channel\",\n  \"schedule\": \"0 9 * * 1-5\",\n  \"timezone\": \"Asia/Jakarta\",\n  \"webhookUrl\": \"https://discord.com/api/webhooks/123456789012345678/replace-with-real-token\",\n  \"payload\": {\n    \"content\": \"Good morning team! Time for daily standup.\",\n    \"username\": \"Task Bot\",\n    \"embeds\": [\n      {\n        \"title\": \"Daily Standup\",\n        \"description\": \"Share yesterday's progress, today's plan, and blockers.\",\n        \"color\": 3066993\n      }\n    ]\n  },\n  \"maxRetry\": 3,\n  \"retryDelaySeconds\": 30,\n  \"status\": \"active\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get Task by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Daily Standup Reminder (Updated)\",\n  \"schedule\": \"30 9 * * 1-5\",\n  \"maxRetry\": 5\n}"
+            },
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Pause Task",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/pause"
+          }
+        },
+        {
+          "name": "Resume Task",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/resume"
+          }
+        },
+        {
+          "name": "Run Task Now",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/run"
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logs",
+      "item": [
+        {
+          "name": "List Task Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tasks/{{taskId}}/logs?page=1&limit=20"
+          }
+        },
+        {
+          "name": "List Global Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/logs?page=1&limit=20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary (24h)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/summary?range=24h"
+          }
+        },
+        {
+          "name": "Get Dashboard Summary (7d)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/summary?range=7d"
+          }
+        }
+      ]
+    }
+  ]
+}
